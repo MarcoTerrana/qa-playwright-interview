@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Energy | Area clienti</title>
+    <style>
+      :root { font-family: Arial, sans-serif; color: #17233c; background: #f4f7fb; }
+      body { margin: 0; }
+      header { padding: 18px max(24px, calc((100% - 960px) / 2)); background: #063b78; color: white; }
+      main { max-width: 960px; margin: 32px auto; padding: 0 24px; }
+      .card { background: white; border-radius: 10px; padding: 24px; margin: 18px 0; box-shadow: 0 2px 12px #17233c12; }
+      form { display: grid; gap: 12px; max-width: 360px; }
+      label { display: grid; gap: 6px; font-weight: 600; }
+      input, select, button { padding: 10px 12px; border: 1px solid #aeb9c9; border-radius: 5px; font: inherit; }
+      button { background: #087c63; border: 0; color: white; cursor: pointer; font-weight: 700; }
+      button:disabled { background: #87949d; cursor: not-allowed; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 12px 8px; border-bottom: 1px solid #e3e8ef; text-align: left; }
+      [role="alert"] { color: #b42318; min-height: 1em; }
+      [hidden] { display: none !important; }
+      .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      @media (max-width: 600px) { .toolbar { align-items: flex-start; flex-direction: column; } main { margin-top: 16px; } }
+    </style>
+  </head>
+  <body>
+    <header><strong>Energy</strong> · Area clienti</header>
+    <main>
+      <section id="login-view" class="card" aria-labelledby="login-title">
+        <h1 id="login-title">Accedi all'area clienti</h1>
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required value="cliente@energy.test">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required value="Energy2025!">
+          <button type="submit">Accedi</button>
+          <p id="login-error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <h1>Benvenuto, <span id="customer-name"></span></h1>
+        <section class="card" aria-labelledby="meters-title">
+          <h2 id="meters-title">Le tue forniture</h2>
+          <ul id="meter-list"></ul>
+        </section>
+        <section class="card" aria-labelledby="invoices-title">
+          <div class="toolbar">
+            <h2 id="invoices-title">Le tue fatture</h2>
+            <label for="invoice-status">Filtra per stato
+              <select id="invoice-status">
+                <option value="tutte">Tutte</option>
+                <option value="da pagare">Da pagare</option>
+                <option value="pagata">Pagate</option>
+              </select>
+            </label>
+          </div>
+          <table>
+            <thead><tr><th>Numero</th><th>Periodo</th><th>Importo</th><th>Scadenza</th><th>Stato</th><th>Azioni</th></tr></thead>
+            <tbody id="invoice-list"></tbody>
+          </table>
+          <p id="invoice-message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "energy-playwright-interview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright interview exercise for a senior QA Automation Engineer",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=ui",
+    "test:api": "playwright test --project=api",
+    "test:hybrid": "playwright test --project=hybrid",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.15.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.8.3"
+  }
+}
