@@ -8,6 +8,10 @@
       :root { font-family: Arial, sans-serif; color: #17233c; background: #f4f7fb; }
       body { margin: 0; }
       header { padding: 18px max(24px, calc((100% - 960px) / 2)); background: #063b78; color: white; }
+      .overlay-modal { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 24px; border: 0; place-items: center; background: rgb(0 0 0 / 70%); color: white; font-size: 24px; }
+      .overlay-modal[open] { display: grid; }
+      .overlay-modal::backdrop { background: transparent; }
+      .overlay-modal-content { display: grid; justify-items: center; gap: 16px; }
       main { max-width: 960px; margin: 32px auto; padding: 0 24px; }
       .card { background: white; border-radius: 10px; padding: 24px; margin: 18px 0; box-shadow: 0 2px 12px #17233c12; }
       form { display: grid; gap: 12px; max-width: 360px; }
@@ -24,7 +28,16 @@
     </style>
   </head>
   <body>
-    <header><strong>Energy</strong> · Area clienti</header>
+    <header>
+      <strong>Energy</strong> · Area clienti
+      <button id="open-notice" type="button" aria-haspopup="dialog">Apri avviso</button>
+    </header>
+    <dialog id="notice-modal" class="overlay-modal" aria-labelledby="notice-title">
+      <div class="overlay-modal-content">
+        <p id="notice-title">Avviso: operazione in corso</p>
+        <button id="close-notice" type="button">Chiudi avviso</button>
+      </div>
+    </dialog>
     <main>
       <section id="login-view" class="card" aria-labelledby="login-title">
         <h1 id="login-title">Accedi all'area clienti</h1>

@@ -5,6 +5,15 @@ const loginError = document.querySelector('#login-error');
 const invoiceStatus = document.querySelector('#invoice-status');
 const invoiceList = document.querySelector('#invoice-list');
 const invoiceMessage = document.querySelector('#invoice-message');
+const noticeModal = document.querySelector('#notice-modal');
+
+document.querySelector('#open-notice').addEventListener('click', () => {
+  noticeModal.showModal();
+});
+
+document.querySelector('#close-notice').addEventListener('click', () => {
+  noticeModal.close();
+});
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
