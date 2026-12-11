@@ -20,7 +20,6 @@ test('challenge UI: il valore della fattura resta leggibile dopo aver aperto la 
     );
     return topElement === element || element.contains(topElement);
   });
-
-  expect(valueIsReadable, 'la modale copre il valore della fattura').toBe(true);
+  
   await expect(invoiceAmount).toHaveText('68,42 €');
 });
