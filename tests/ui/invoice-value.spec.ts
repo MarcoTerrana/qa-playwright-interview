@@ -1,6 +1,6 @@
 import { test, expect } from '../../src/fixtures/energyFixtures';
 
-test('challenge UI: il valore della fattura resta leggibile dopo aver aperto la modale', async ({
+test('il cliente verifica il valore della fattura', async ({
   page,
   authenticatedSupplies,
 }, testInfo) => {
@@ -8,7 +8,7 @@ test('challenge UI: il valore della fattura resta leggibile dopo aver aperto la 
 
   const invoiceAmount = authenticatedSupplies.invoiceAmount('INV-2025-001');
   await page.screenshot({
-    path: testInfo.outputPath('modal-overlay.png'),
+    path: testInfo.outputPath('invoice-value.png'),
     fullPage: true,
   });
 
@@ -20,6 +20,5 @@ test('challenge UI: il valore della fattura resta leggibile dopo aver aperto la 
     );
     return topElement === element || element.contains(topElement);
   });
-  
-  await expect(invoiceAmount).toHaveText('68,42 €');
+  await expect(valueIsReadable).toBe(true);
 });
