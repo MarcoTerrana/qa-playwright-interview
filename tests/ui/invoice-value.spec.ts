@@ -4,7 +4,7 @@ test('il cliente verifica il valore della fattura', async ({
   page,
   authenticatedSupplies,
 }, testInfo) => {
-  await page.getByRole('button', { name: 'Apri avviso' }).click();
+  await page.getByRole('button', { name: 'Aggiorna lista' }).click();
 
   const invoiceAmount = authenticatedSupplies.invoiceAmount('INV-2025-001');
   await page.screenshot({
